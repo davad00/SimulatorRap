@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Industry Simulator</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Game will be rendered here by Phaser -->
+    </div>
+    
+    <!-- UI Overlay for non-Phaser elements -->
+    <div id="uiOverlay">
+        <!-- Week counter and basic stats -->
+        <div id="topBar" class="ui-panel">
+            <div id="weekCounter">Week 1</div>
+            <div id="quickStats">
+                <span id="money">$5,000</span>
+                <span id="fanbase">250 fans</span>
+                <span id="energy">100 energy</span>
+            </div>
+        </div>
+
+        <!-- Main game UI -->
+        <div id="mainUI" class="ui-panel">
+            <div id="artistInfo">
+                <h2 id="artistName">Your Artist</h2>
+                <div id="statsDisplay">
+                    <div class="stat-item">
+                        <span class="stat-label">Talent:</span>
+                        <span id="talentStat">25</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Image:</span>
+                        <span id="imageStat">20</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Chart Position:</span>
+                        <span id="chartPosition">Uncharted</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="actionsPanel">
+                <h3>Weekly Actions (Choose 2)</h3>
+                <div id="actionButtons">
+                    <button id="recordBtn" class="action-btn">Record</button>
+                    <button id="promoteBtn" class="action-btn">Promote</button>
+                    <button id="performBtn" class="action-btn">Perform</button>
+                    <button id="restBtn" class="action-btn">Rest</button>
+                </div>
+                <button id="endWeekBtn" class="primary-btn">End Week</button>
+            </div>
+        </div>
+
+        <!-- Charts display -->
+        <div id="chartsPanel" class="ui-panel">
+            <h3>Billboard Hot 100</h3>
+            <div id="chartsList">
+                <!-- Chart positions will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Modal for actions -->
+        <div id="actionModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Action</h2>
+                <div id="modalBody">
+                    <!-- Dynamic content based on selected action -->
+                </div>
+                <div id="modalButtons">
+                    <button id="confirmAction" class="primary-btn">Confirm</button>
+                    <button id="cancelAction" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results modal for week end -->
+        <div id="resultsModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Week Results</h2>
+                <div id="resultsContent">
+                    <!-- Week results will be populated here -->
+                </div>
+                <button id="continueBtn" class="primary-btn">Continue</button>
+            </div>
+        </div>
+
+        <!-- Game start menu -->
+        <div id="startMenu" class="modal">
+            <div class="modal-content">
+                <h1>Music Industry Simulator</h1>
+                <div id="startOptions">
+                    <h3>Choose Your Path</h3>
+                    <button id="soloArtistBtn" class="path-btn">Solo Artist</button>
+                    <button id="recordLabelBtn" class="path-btn disabled">Record Label (Coming Soon)</button>
+                </div>
+                
+                <div id="artistSetup" class="hidden">
+                    <h3>Create Your Artist</h3>
+                    <div class="form-group">
+                        <label for="artistNameInput">Artist Name:</label>
+                        <input type="text" id="artistNameInput" placeholder="Enter artist name">
+                    </div>
+                    <div class="form-group">
+                        <label for="genreSelect">Genre:</label>
+                        <select id="genreSelect">
+                            <option value="pop">Pop</option>
+                            <option value="hiphop">Hip-Hop</option>
+                            <option value="rock">Rock</option>
+                            <option value="country">Country</option>
+                            <option value="rnb">R&B</option>
+                            <option value="electronic">Electronic</option>
+                        </select>
+                    </div>
+                    <button id="startGameBtn" class="primary-btn">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/artist.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
